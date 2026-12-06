@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsfriede</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: still, warm, prayerful – a sheet for a quiet conversation in pairs
+   IDEA: an Advent prayer card you hold in your hand, two sides
+   PICTURE: a star over an open door – Jesus aufnehmen
+   COLOUR+TYPE: Advent violet, white, candle gold; Alegreya + Alegreya Sans
+   LAYOUT: one column, step switch on top, verses, then the question as the moment */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9fc,#17101f);--ink:light-dark(#22182c,#efe8f4);--soft:light-dark(#6b5d78,#b9a9c7);--vi:light-dark(#4a2470,#c9a6ee);--card:light-dark(#fff,#21172c);--line:light-dark(#e4dceb,#382a47);--gold:#e0a93b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,blockquote{font-family:Alegreya,Georgia,serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#3a1a5c;color:#fff;padding:28px 0 26px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:center}
+.hero h1{font-size:clamp(34px,8vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0;color:#e2d4f0;font-size:16px}
+.hero svg{width:120px;height:140px}
+.star{transform-origin:60px 30px;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.75;transform:scale(.94)}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Jesus aufnehmen</h1>
+      <p>Weihnachtsfriede · Austausch zu zweit</p>
+    </div>
+    <svg viewBox="0 0 120 140" aria-hidden="true">
+      <defs><radialGradient id="h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6d27a" stop-opacity=".55"/><stop offset="1" stop-color="#f6d27a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#e0a93b"/></linearGradient></defs>
+      <circle cx="60" cy="30" r="30" fill="url(#h)"/>
+      <path class="star" fill="#ffe39a" d="M60 12l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/>
+      <path d="M30 140V86a30 30 0 0 1 60 0v54z" fill="#2a1145"/>
+      <path d="M38 140V88a22 22 0 0 1 44 0v52z" fill="url(#d)"/>
+      <path d="M60 66a22 22 0 0 1 22 22v52H60z" fill="#c98f28" opacity=".45"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.steps{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px}
+.steps button{flex:1;min-height:44px;border:1.5px solid var(--vi);background:transparent;color:var(--vi);border-radius:999px;font:600 16px "Alegreya Sans",sans-serif;cursor:pointer}
+.steps button[aria-selected=true]{background:var(--vi);color:var(--bg)}
+.steps button:focus-visible,.next:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.intro{color:var(--soft);font-size:16px;margin:20px 0 4px}
+.intro b{color:var(--ink)}
+</style>
+<nav class="steps" aria-label="Schritte">
+  <div class="wrap" role="tablist">
+    <button role="tab" id="t1" aria-selected="true" data-s="1">Schritt 1</button>
+    <button role="tab" id="t2" aria-selected="false" data-s="2">Schritt 2</button>
+  </div>
+</nav>
+
+<style>
+section[hidden]{display:none}
+.lead{font-size:15px;letter-spacing:.01em;color:var(--soft);margin:22px 0 8px}
+.verse{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.verse h3{font-size:19px;margin:0 0 6px;color:var(--vi)}
+.verse blockquote{margin:0;font-size:18px;line-height:1.55}
+.verse b{font-weight:700;color:var(--vi)}
+.verse.q blockquote{font-style:italic}
+.ask{margin:26px 0 10px;background:#3a1a5c;color:#fff;border-radius:18px;padding:22px 20px;position:relative}
+.ask small{display:block;color:#f3d38a;font-size:15px;font-weight:700;margin-bottom:6px}
+.ask h2{margin:0;font-size:clamp(22px,5.4vw,27px);line-height:1.25;text-wrap:balance}
+.how{margin:12px 0 0;padding:0 0 0 20px;color:#e2d4f0;font-size:16px}
+.how li{margin:2px 0}
+.next{display:block;width:100%;min-height:52px;margin:18px 0 8px;border:0;border-radius:14px;background:var(--gold);color:#2a1145;font:700 18px "Alegreya Sans",sans-serif;cursor:pointer}
+.foot{color:var(--soft);font-size:14px;margin:18px 0 40px;text-align:center}
+</style>
+<main class="wrap">
+  <p class="intro">Ihr seid zu zweit. <b>Lest zuerst in Ruhe die Bibelstellen</b> – gerne einer laut für den anderen – und tauscht euch dann über die Frage aus.</p>
+
+  <section id="s1" role="tabpanel" aria-labelledby="t1">
+    <p class="lead">Lest diese drei Stellen</p>
+    <article class="verse"><h3>Johannes 14,23</h3>
+      <blockquote>Jesus antwortete ihm: Wenn jemand mich liebt, wird er mein Wort halten; mein Vater wird ihn lieben und wir werden <b>zu ihm kommen</b> und bei ihm Wohnung nehmen.</blockquote></article>
+    <article class="verse"><h3>Epheser 3,17</h3>
+      <blockquote>Durch den Glauben <b>wohne Christus in euren Herzen</b>, in der Liebe verwurzelt und auf sie gegründet.</blockquote></article>
+    <article class="verse"><h3>2 Korinther 4,6</h3>
+      <blockquote>Denn Gott, der sprach: Aus Finsternis soll Licht aufleuchten!, er ist <b>in unseren Herzen aufgeleuchtet</b>, damit aufstrahlt die Erkenntnis des göttlichen Glanzes auf dem Antlitz Christi.</blockquote></article>
+
+    <div class="ask">
+      <small>Frage 1 – tauscht euch aus</small>
+      <h2>Welche Auswirkung hat es auf unser Gebet, unser Leben und unseren Alltag, wenn wir uns dessen bewusst sind, dass Jesus in unserem Herzen wohnt / wohnen will?</h2>
+      <ul class="how"><li>Jeder erzählt kurz, was ihn angesprochen hat.</li><li>Hört einander zu, ohne zu bewerten.</li></ul>
+    </div>
+    <button class="next" data-s="2">Weiter zu Frage 2 →</button>
+  </section>
+
+  <section id="s2" role="tabpanel" aria-labelledby="t2" hidden>
+    <p class="lead">Lest diese Stellen</p>
+    <article class="verse"><h3>Jesaja 9,5</h3>
+      <blockquote>Denn ein Kind wurde uns geboren, ein Sohn wurde uns geschenkt. Die Herrschaft wurde auf seine Schulter gelegt. Man rief seinen Namen aus: Wunderbarer Ratgeber, Starker Gott, Vater in Ewigkeit, <b>Fürst des Friedens</b>.</blockquote></article>
+    <article class="verse"><h3>Kolosser 3,15</h3>
+      <blockquote>Und <b>der Friede Christi triumphiere in euren Herzen</b>. Dazu seid ihr berufen als Glieder des einen Leibes. Seid dankbar!</blockquote></article>
+    <article class="verse"><h3>Matthäus 11,28–30</h3>
+      <blockquote>Kommt alle zu mir, die ihr mühselig und beladen seid! Ich will euch erquicken. Nehmt mein Joch auf euch und lernt von mir; denn ich bin gütig und von Herzen demütig; und ihr werdet Ruhe finden für eure Seele. Denn mein Joch ist sanft und meine Last ist leicht.</blockquote></article>
+    <article class="verse q"><h3>Hl. Augustinus</h3>
+      <blockquote>Unruhig ist unser Herz, bis es Ruhe findet in dir.</blockquote></article>
+
+    <div class="ask">
+      <small>Frage 2 – tauscht euch aus</small>
+      <h2>Welche Auswirkungen wird es haben, wenn der Fürst des Friedens in unseren Herzen regiert und wir immer wieder zu ihm kommen und Zeit mit ihm verbringen?</h2>
+      <ul class="how"><li>Was könnte das ganz konkret in dieser Adventszeit bedeuten?</li></ul>
+    </div>
+    <button class="next" data-s="1">← Zurück zu Frage 1</button>
+  </section>
+
+  <p class="foot">Bibeltexte: Einheitsübersetzung 2016 · Gesegneten Advent!</p>
+</main>
+
+<script>
+{
+  const show = n => {
+    for (const k of [1,2]) {
+      document.getElementById('s'+k).hidden = k !== n;
+      document.getElementById('t'+k).setAttribute('aria-selected', k === n);
+    }
+    if (location.hash !== '#frage-'+n) history.replaceState(null,'','#frage-'+n);
+  };
+  document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+    show(+b.dataset.s);
+    window.scrollTo({top: document.querySelector('.steps').offsetTop, behavior:'smooth'});
+  }));
+  const fromHash = () => show(location.hash === '#frage-2' ? 2 : 1);
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+}
+</script>
+</body>
+</html>
